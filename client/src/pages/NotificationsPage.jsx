@@ -9,6 +9,7 @@ import NotificationCard from "../components/NotificationCard";
 import Loader from "../components/Loader";
 import EmptyState from "../components/EmptyState";
 import { useNotifications } from "../context/NotificationContext";
+import socket from "../api/socket";
 
 export default function NotificationsPage() {
   const [notifications, setNotifications] = useState([]);
@@ -23,6 +24,22 @@ export default function NotificationsPage() {
         setNotifications(data.notifications);
       })
       .finally(() => setLoading(false));
+  }, []);
+
+  useEffect(() => {
+    const handleNew = (notification) => {
+      setNotifications((prev) => {
+        if (prev.some((n) => n._id === notification._id)) {
+          return prev;
+        } else {
+          return [notification, ...prev];
+        }
+      });
+    };
+
+    socket.on("notification:new", handleNew);
+
+    return () => socket.off("notification:new", handleNew);
   }, []);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
