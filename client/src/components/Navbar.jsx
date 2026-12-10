@@ -15,8 +15,6 @@ export default function Navbar() {
     navigate("/login");
   }
 
-  console.log("unreadCount", unreadCount);
-
   return (
     <header className="sticky top-0 z-30 bg-surface/90 backdrop-blur border-b border-border">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">

@@ -37,15 +37,25 @@ export default function PostDetailPage() {
   }, [id, user]);
 
   useEffect(() => {
-    socket.emit("post:join", id);
+    // Rooms are forgotten by the server on disconnect, so the join must be
+    // repeated on every (re)connect, not just once on mount.
+    const join = () => socket.emit("post:join", id);
 
-    socket.on("comment:new", (data) => {
+    const handleNewComment = (data) => {
       handleCommentCreated(data.comment, data.commentCount);
-    });
+    };
+
+    // Join now if already connected; otherwise the "connect" listener below
+    // does it, and it runs again after every reconnect.
+    if (socket.connected) join();
+    socket.on("connect", join);
+    socket.on("comment:new", handleNewComment);
 
     return () => {
-      socket.emit("post:leave", id);
-      socket.off("comment:new");
+      // Remove only this page's own handlers
+      socket.off("connect", join);
+      socket.off("comment:new", handleNewComment);
+      if (socket.connected) socket.emit("post:leave", id);
     };
   }, [id]);
 
@@ -79,7 +89,10 @@ export default function PostDetailPage() {
   }
 
   function handleCommentCreated(newComment, newCommentCount) {
-    setComments((prev) => [...prev, newComment]);
+    // Skip if this comment is already in the list (e.g. delivered twice)
+    setComments((prev) =>
+      prev.some((c) => c._id === newComment._id) ? prev : [...prev, newComment],
+    );
     setPost((prev) => ({ ...prev, commentCount: newCommentCount }));
   }
 
