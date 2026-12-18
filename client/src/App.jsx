@@ -10,6 +10,7 @@ import PostDetailPage from "./pages/PostDetailPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import NotificationsPage from "./pages/NotificationsPage";
+import UserProfilePage from "./pages/UserProfilePage";
 import { NotificationProvider } from "./context/NotificationContext";
 
 function App() {
@@ -37,6 +38,7 @@ function App() {
                 }
               />
             </Route>
+            <Route path="/user/:id" element={<UserProfilePage />} />
           </Routes>
         </NotificationProvider>
       </AuthProvider>

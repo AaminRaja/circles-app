@@ -9,6 +9,8 @@ const communityRoutes = require("./routes/communities");
 const postRoutes = require("./routes/posts");
 const commentRoutes = require("./routes/comments");
 const notificationRoutes = require("./routes/notifications");
+const usersRoutes = require("./routes/users");
+const conversationsRoutes = require("./routes/conversations");
 
 const http = require("http");
 const { initializeSocket } = require("./sockets");
@@ -29,6 +31,8 @@ app.use("/api/communities", communityRoutes);
 app.use("/api/posts", postRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/users", usersRoutes);
+app.use("/api/conversations", conversationsRoutes);
 
 app.get("/", (req, res) => {
   res.send("Circles API is running");

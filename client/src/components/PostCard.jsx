@@ -52,7 +52,17 @@ export default function PostCard({ post }) {
     >
       <div className="flex items-center gap-2 text-xs text-text-muted mb-2">
         <span className="font-medium text-text">
-          {post.author?.username ?? "unknown"}
+          {/* {post.author?.username ?? "unknown"} */}
+          {post.author?._id ? (
+            <Link
+              to={`/user/${post.author._id}`}
+              className="font-medium text-text hover:text-primary transition-colors"
+            >
+              {post.author?.username}
+            </Link>
+          ) : (
+            <span className="font-medium text-text">unknown</span>
+          )}
         </span>
         <span>·</span>
         <span>

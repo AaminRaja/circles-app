@@ -119,9 +119,19 @@ export default function PostDetailPage() {
 
       <div className="bg-surface border border-border rounded-2xl p-5 sm:p-6">
         <div className="flex items-center gap-2 text-xs text-text-muted mb-2">
-          <span className="font-medium text-text">
+          {/* <span className="font-medium text-text">
             {post.author?.username ?? "unknown"}
-          </span>
+          </span> */}
+          {post.author?._id ? (
+            <Link
+              to={`/user/${post.author._id}`}
+              className="font-medium text-text hover:text-primary transition-colors"
+            >
+              {post.author?.username}
+            </Link>
+          ) : (
+            <span className="font-medium text-text">unknown</span>
+          )}
           <span>·</span>
           <span>
             {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true })}
